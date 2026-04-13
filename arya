@@ -1,2 +1,83 @@
 hello this is my first file code
 i am changing the code
+
+
+
+
+
+
+
+
+
+
+✅ STEP 1: Check if kubeconfig exists
+
+Run:
+
+ls ~/.kube
+
+👉 If you see:
+
+config
+
+✔ Good → use it in Jenkins
+👉 If NOT → follow below 👇
+
+🔹 OPTION A: Using Docker Desktop (EASIEST)
+Open Docker Desktop
+Go to Settings → Kubernetes
+Enable:
+Enable Kubernetes
+Click Apply & Restart
+
+👉 After that run:
+
+kubectl config view
+
+✔ Now file will be created automatically:
+
+~/.kube/config
+🔹 OPTION B: Using Minikube
+
+Run:
+
+minikube start
+
+Then:
+
+kubectl config view
+
+✔ This also creates:
+
+~/.kube/config
+🔹 OPTION C: Create manually (LAST OPTION)
+
+If nothing works:
+
+mkdir -p ~/.kube
+touch ~/.kube/config
+
+⚠️ But this will be empty → not useful unless configured
+
+✅ STEP 3: Add to Jenkins
+
+Once file exists:
+
+👉 Jenkins → Manage Jenkins → Credentials → Add
+
+Kind: Secret file
+Upload: ~/.kube/config
+ID: kube-config
+🔄 ALTERNATIVE (EASIER FOR YOU)
+
+If file upload fails:
+
+👉 Use Secret Text
+
+Run:
+cat ~/.kube/config
+Copy FULL output
+In Jenkins:
+Kind: Secret Text
+Paste it
+ID: kube-config
